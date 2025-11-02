@@ -1,0 +1,44 @@
+.customer__grid {
+		position: relative;
+	display: grid;
+	/* grid-cols-1 */
+	/* place-items-center */
+	/* cursor-pointer */
+}
+
+.customer__grid .logo__grid {
+		display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	/* gap-x-6 */
+	/* gap-y-12 */
+	width: 100%;
+	/* place-items-center */
+	/* fill-[var(--color-text-primary)] */
+}
+
+.grid__item {
+		position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	/* aspect-[8/2] */
+}
+
+.grid__item .item {
+		display: flex;
+	justify-content: center;
+	align-items: center;
+	/* min-h-full */
+	gap: 1.5rem;
+	position: absolute;
+	/* inset-0 */
+}
+
+.grid__item .item svg {
+		/* fill-[var(--color-text-primary)] */
+	width: 150px;
+	/* h-auto */
+	flex-shrink: 0;
+}

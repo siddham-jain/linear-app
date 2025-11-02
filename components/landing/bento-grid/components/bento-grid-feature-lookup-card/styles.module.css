@@ -1,0 +1,32 @@
+.bento__grid__feature__lookup__card {
+		display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.bento__grid__feature__lookup__card .title__container {
+		display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.bento__grid__feature__lookup__card .title__container svg {
+		flex-shrink: 0;
+	/* fill-[var(--color-text-secondary)] */
+}
+
+.bento__grid__feature__lookup__card .title__container h4 {
+		font-size: 0.875rem; line-height: 1.25rem;
+	/* leading-[21px] */
+	/* tracking-[-0.18px] */
+	/* font-medium */
+	/* text-[var(--color-text-secondary)] */
+}
+
+.bento__grid__feature__lookup__card .description {
+		/* text-[var(--color-text-tertiary)] */
+	/* text-pretty */
+	font-size: 0.875rem; line-height: 1.25rem;
+	/* leading-[21px] */
+	/* tracking-[-0.18px] */
+}

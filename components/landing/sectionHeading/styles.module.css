@@ -1,0 +1,40 @@
+.section__heading {
+		display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.badge__container {
+		display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.badge__container .badge {
+		/* border */
+	/* border-[var(--color-text-quaternary)] */
+	width: 14px;
+	/* h-2 */
+	border-radius: 9999px;
+}
+
+.badge__container .badge__text {
+		/* text-[var(--color-text-secondary)] */
+	font-size: 0.875rem; line-height: 1.25rem;
+	/* leading-[21px] */
+	/* tracking-[-0.18px] */
+	/* font-medium */
+}
+
+.heading {
+		/* text-balance */
+	/* text-[40px] */
+	/* sm:text-[56px] */
+	/* leading-[44px] */
+	/* sm:leading-[1.1] */
+	/* tracking-[-0.015em] */
+	/* sm:tracking-[-0.0325em] */
+	/* font-medium */
+	/* text-[var(--color-text-primary)] */
+	font-variation-settings: 'opsz' 28;
+}

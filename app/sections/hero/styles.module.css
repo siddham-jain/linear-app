@@ -1,0 +1,204 @@
+.hero {
+		/* pt-6 */
+	/* sm:pt-[72px] */
+	position: relative;
+}
+
+.hero .heading {
+		display: none;
+	/* sm:block */
+	/* mb-6 */
+	/* text-[56px] */
+	/* font-medium */
+	/* tracking-[-0.0325em] */
+	/* text-[var(--color-text-primary)] */
+	/* text-balance */
+	font-variation-settings: 'opsz' 28;
+	line-height: 1.1;
+}
+
+.hero .hide__mobile {
+		display: none;
+	/* sm:block */
+}
+
+.hero .show__mobile {
+		display: block;
+	/* sm:hidden */
+}
+
+.hero .sub__heading {
+		/* text-white/70 */
+	text-align: center;
+	/* mb-10 */
+	/* sm:text-left */
+	/* text-balance */
+	/* text-[21px] */
+	/* leading-[28px] */
+	/* tracking-[-0.37px] */
+	/* font-medium */
+	/* max-w-none */
+	/* md:max-w-[70%] */
+}
+
+.hero .button__container {
+		display: flex;
+	gap: 1rem;
+	flex-direction: column;
+	/* sm:flex-row */
+	align-items: center;
+	justify-content: center;
+	/* sm:justify-start */
+}
+
+.hero .start__link {
+		/* text-[15px] */
+	/* font-medium */
+	/* leading-[40px] */
+	/* h-10 */
+	padding-left: 1rem; padding-right: 1rem;
+	/* rounded-[10px] */
+	/* transition-all */
+	/* bg-[#e6e6e6] */
+	/* hover:bg-white */
+	/* text-[var(--color-bg-primary)] */
+	/* shadow-[var(--shadow-stack-low)] */
+	/* cursor-pointer */
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.hero .intoducing__link {
+		/* text-[15px] */
+	/* font-medium */
+	/* leading-[40px] */
+	/* h-10 */
+	padding-left: 1rem; padding-right: 1rem;
+	/* rounded-[10px] */
+	display: flex;
+	/* gap-[6px] */
+	align-items: center;
+	justify-content: center;
+	/* cursor-pointer */
+	/* bg-transparent */
+	/* hover:bg-[var(--color-bg-quaternary)] */
+	/* transition-all */
+	/* duration-300 */
+}
+.hero .intoducing__link span {
+		/* bg-[linear-gradient(#fff,#ffffff60)] */
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.hero .intoducing__link svg {
+		/* text-[var(--color-text-quaternary)] */
+}
+
+.hero .hero__img__container {
+		/* pointer-events-none */
+	/* select-none */
+	position: relative;
+	width: 100vw;
+	left: 50%;
+	right: 50%;
+	margin-left: -50vw;
+	margin-right: -50vw;
+}
+
+.hero .hero__img__container::before {
+		/* content-[''] */
+	display: block;
+	/* sm:mt-[-18%] */
+	/* lg:mt-[-140px] */
+}
+
+.hero .hero__img__container::after {
+		/* content-[''] */
+	/* pointer-events-none */
+	position: absolute;
+	/* inset-0 */
+	/* z-[2] */
+	background: linear-gradient(
+		to bottom,
+		transparent 50%,
+		var(--color-bg-primary) 100%
+	);
+}
+
+.hero .hero__img__container .hero__illustration__container {
+		height: 600px;
+	/* sm:h-[900px] */
+	width: 100%;
+	/* select-none */
+	/* pointer-events-none */
+	--Sidebar-width: 260px;
+}
+
+.hero
+	.hero__img__container
+	.hero__illustration__container
+	.hero__illustration__perspective {
+		position: relative;
+	/* contain-strict */
+	width: 100%;
+	height: 100%;
+	perspective: 4000px;
+	perspective-origin: 100% 0;
+	transform-style: preserve-3d;
+}
+
+.hero__illustration__base {
+		position: absolute;
+	/* inset-0 */
+	/* rounded-[10px] */
+	/* border */
+	/* border-[#1e1e1e] */
+	/* bg-[var(--color-bg-primary)] */
+	width: 1600px;
+	height: 900px;
+	/* mt-[100px] */
+	/* sm:mt-[280px] */
+	/* mb-auto */
+	/* ml-[1%] */
+	/* sm:ml-auto */
+	/* mr-auto */
+	transform: translateX(2%) scale(1.2) rotateX(47deg) rotateY(31deg)
+		rotate(324deg);
+	transform-origin: top left;
+	backface-visibility: hidden;
+	transform-style: preserve-3d;
+}
+
+.hero__illustration__sidebar {
+		width: var(--Sidebar-width);
+	padding-top: 1rem; padding-bottom: 1rem;
+	/* px-[14px] */
+	transform-style: preserve-3d;
+}
+
+.hero__illustration__inbox {
+		position: absolute;
+	/* left-[var(--Sidebar-width)] */
+	height: 100%;
+	inset-block: 8px;
+}
+
+.hero__illustration__inbox::after {
+		/* content-[''] */
+	/* pointer-events-none */
+	position: absolute;
+	/* -inset-2 */
+	background: linear-gradient(
+		to right,
+		transparent 80%,
+		var(--color-bg-primary) 90%
+	);
+}
+
+@media (max-width: 640px) {
+	.hero__illustration__base {
+		transform: scale(0.7) rotateX(47deg) rotateY(21deg) rotate(330deg);
+	}
+}

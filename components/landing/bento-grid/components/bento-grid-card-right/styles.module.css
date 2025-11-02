@@ -1,0 +1,9 @@
+.bento__card__right {
+		/* ps-0 */
+	/* md:ps-[48px] */
+	/* [padding-block:40px] */
+	/* md:[padding-block:56px] */
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}

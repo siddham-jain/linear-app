@@ -1,0 +1,73 @@
+.carousel__card {
+		/* snap-center */
+}
+
+.carousel__card .outter__container {
+		text-align: left;
+	position: relative;
+	/* isolate */
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	overflow: hidden;
+	/* py-8 */
+	/* px-[28px] */
+	height: 360px;
+	/* aspect-[336/360] */
+	/* rounded-[30px] */
+	/* bg-[var(--color-bg-primary)] */
+	/* hover:brightness-[170%] */
+
+	transition: filter 0.2s ease-out;
+}
+
+.carousel__card .img__container {
+		/* h-auto */
+	max-width: 100%;
+}
+
+.carousel__card .img__container img {
+		width: 100%;
+}
+
+.text__container {
+		display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+}
+
+.text__container .title span {
+		display: inline-block;
+	/* text-[var(--color-text-primary)] */
+	/* text-balance */
+	/* align-top */
+}
+
+.text__container .icon__container {
+		/* border-2 */
+	/* border-[var(--color-bg-secondary)] */
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	/* bg-[var(--color-bg-secondary)] */
+	/* text-[var(--color-text-tertiary)] */
+	/* font-medium */
+	/* text-[15px] */
+	/* leading-[40px] */
+	/* w-10 */
+	/* h-10 */
+	padding-left: 1rem; padding-right: 1rem;
+	border-radius: 9999px;
+	/* hover:text-[var(--color-text-primary)] */
+	/* hover:border-[var(--color-bg-tertiary)] */
+	/* hover:bg-[var(--color-bg-tertiary)] */
+	/* active:scale-[0.97] */
+	/* active:border-[var(--color-bg-quaternary)] */
+	/* active:bg-[var(--color-bg-quaternary)] */
+	/* active:will-change-transform */
+}
+
+.text__container .icon__container svg {
+		flex-shrink: 0;
+}

@@ -1,0 +1,263 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// User model
+model User {
+  id              String         @id @default(uuid())
+  name            String
+  email           String         @unique
+  avatarUrl       String
+  status          String         @default("offline") // online, offline, away
+  role            String         @default("Member") // Admin, Member, Guest
+  joinedDate      DateTime       @default(now())
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  // Relations
+  teams           TeamMember[]
+  assignedIssues  Issue[]        @relation("AssignedIssues")
+  projectsLed     Project[]      @relation("ProjectLead")
+  comments        Comment[]
+  notifications   Notification[]
+
+  @@map("users")
+}
+
+// Team model
+model Team {
+  id        String       @id @default(uuid())
+  name      String
+  icon      String
+  color     String
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  // Relations
+  members   TeamMember[]
+  projects  Project[]
+  cycles    Cycle[]
+
+  @@map("teams")
+}
+
+// Join table for User-Team many-to-many
+model TeamMember {
+  id        String   @id @default(uuid())
+  userId    String
+  teamId    String
+  joined    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, teamId])
+  @@map("team_members")
+}
+
+// Status model
+model Status {
+  id     String  @id @default(uuid())
+  name   String  @unique
+  color  String
+  icon   String
+  type   String  // backlog, unstarted, started, completed, paused
+  order  Int     @default(0)
+
+  issues   Issue[]
+  projects Project[]
+
+  @@map("statuses")
+}
+
+// Priority model
+model Priority {
+  id    String @id @default(uuid())
+  name  String @unique
+  value Int    @unique
+  icon  String
+
+  issues   Issue[]
+  projects Project[]
+
+  @@map("priorities")
+}
+
+// Label model
+model Label {
+  id          String      @id @default(uuid())
+  name        String      @unique
+  color       String
+  description String?
+
+  issues      IssueLabel[]
+
+  @@map("labels")
+}
+
+// Project model
+model Project {
+  id              String   @id @default(uuid())
+  name            String
+  icon            String
+  percentComplete Int      @default(0)
+  startDate       DateTime
+  health          String   @default("no-update") // on-track, off-track, at-risk, no-update
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  statusId  String
+  leadId    String
+  teamId    String
+  priorityId String
+
+  status   Status   @relation(fields: [statusId], references: [id])
+  lead     User     @relation("ProjectLead", fields: [leadId], references: [id])
+  team     Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  priority Priority @relation(fields: [priorityId], references: [id])
+  issues   Issue[]
+
+  @@map("projects")
+}
+
+// Cycle model
+model Cycle {
+  id        String   @id @default(uuid())
+  number    Int
+  name      String
+  startDate DateTime
+  endDate   DateTime
+  progress  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  teamId String
+  team   Team   @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  issues Issue[]
+
+  @@map("cycles")
+}
+
+// Issue model
+model Issue {
+  id          String    @id @default(uuid())
+  identifier  String    @unique
+  title       String
+  description String?
+  rank        String    // LexoRank for ordering
+  dueDate     DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  statusId   String
+  priorityId String
+  assigneeId String?
+  projectId  String?
+  cycleId    String?
+
+  status   Status    @relation(fields: [statusId], references: [id])
+  priority Priority  @relation(fields: [priorityId], references: [id])
+  assignee User?     @relation("AssignedIssues", fields: [assigneeId], references: [id])
+  project  Project?  @relation(fields: [projectId], references: [id])
+  cycle    Cycle?    @relation(fields: [cycleId], references: [id])
+
+  labels      IssueLabel[]
+  comments    Comment[]
+  attachments FileAttachment[]
+  subissues   Issue[]          @relation("SubIssues")
+  parentIssue Issue?           @relation("SubIssues", fields: [parentId], references: [id])
+  parentId    String?
+
+  @@map("issues")
+}
+
+// Join table for Issue-Label many-to-many
+model IssueLabel {
+  id        String   @id @default(uuid())
+  issueId   String
+  labelId   String
+  createdAt DateTime @default(now())
+
+  issue Issue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  label Label @relation(fields: [labelId], references: [id], onDelete: Cascade)
+
+  @@unique([issueId, labelId])
+  @@map("issue_labels")
+}
+
+// Comment model
+model Comment {
+  id        String   @id @default(uuid())
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  issueId  String
+  authorId String
+  parentId String?
+
+  issue    Issue     @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  author   User      @relation(fields: [authorId], references: [id])
+  parent   Comment?  @relation("CommentReplies", fields: [parentId], references: [id])
+  replies  Comment[] @relation("CommentReplies")
+
+  reactions CommentReaction[]
+
+  @@map("comments")
+}
+
+// Comment Reaction model
+model CommentReaction {
+  id        String   @id @default(uuid())
+  emoji     String
+  createdAt DateTime @default(now())
+
+  commentId String
+  userId    String
+
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@unique([commentId, userId, emoji])
+  @@map("comment_reactions")
+}
+
+// File Attachment model
+model FileAttachment {
+  id      String  @id @default(uuid())
+  name    String
+  size    Int
+  type    String
+  url     String
+  preview String?
+
+  issueId String
+  issue   Issue  @relation(fields: [issueId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@map("file_attachments")
+}
+
+// Notification model
+model Notification {
+  id        String   @id @default(uuid())
+  type      String   // comment, mention, assignment, status, reopened, closed, edited, created, upload
+  read      Boolean  @default(false)
+  metadata  String   // JSON string for flexible data
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}
